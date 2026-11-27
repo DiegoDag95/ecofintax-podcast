@@ -3,19 +3,20 @@ name: Podcast
 on:
   schedule:
     - cron: "23 5 * * 1-6"   # episodio del día: 6:23 invierno / 7:23 verano (Madrid), lunes a sábado
-    - cron: "*/10 * * * *"   # leer Telegram cada 10 minutos
+    - cron: "*/10 * * * *"   # leer Telegram cada 10 min (solo si no hay webhook; si lo hay, termina al momento)
+  repository_dispatch:
+    types: [telegram]        # aviso instantáneo desde el webhook de Vercel
   workflow_dispatch:
     inputs:
       modo:
-        description: "diario o poll"
+        description: "poll, diario o webhook"
         default: poll
+      url:
+        description: "Solo para modo webhook: URL del webhook (vacío = desactivarlo)"
+        default: ""
 
 permissions:
   contents: write
-
-concurrency:
-  group: podcast
-  cancel-in-progress: false
 
 jobs:
   run:
@@ -36,7 +37,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          MODO: ${{ github.event.schedule == '23 5 * * 1-6' && 'diario' || inputs.modo || 'poll' }}
+          MODO: ${{ github.event_name == 'repository_dispatch' && 'update' || (github.event.schedule == '23 5 * * 1-6' && 'diario' || inputs.modo || 'poll') }}
+          UPDATE_JSON: ${{ toJSON(github.event.client_payload.update) }}
+          WEBHOOK_URL: ${{ inputs.url }}
         run: python -m podcast.bot "$MODO"
       - name: Guardar cambios
         if: always()
@@ -44,8 +47,12 @@ jobs:
           git config user.name "ecofintax-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "bot: $(date -u +%Y-%m-%dT%H:%M)"
-            git pull --rebase
-            git push
-          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "bot: $MODO $(date -u +%Y-%m-%dT%H:%M)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+        env:
+          MODO: ${{ github.event_name }}
