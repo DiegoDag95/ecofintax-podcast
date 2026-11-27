@@ -1,0 +1,10 @@
+# Como debe pronunciar la voz algunas siglas. Formato: SIGLA = como se dice
+# Anade las que necesites, una por linea.
+IRPF = i erre pe efe
+AEAT = a e a te
+DGT = de ge te
+TEAC = te a ce
+RDL = real decreto-ley
+IS = impuesto sobre sociedades
+ISD = impuesto de sucesiones y donaciones
+LIRPF = ley del i erre pe efe
