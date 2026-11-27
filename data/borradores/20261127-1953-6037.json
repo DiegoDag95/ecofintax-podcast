@@ -1,0 +1,167 @@
+{
+  "id": "20261127-1953-6037",
+  "tema": "Hola",
+  "urls": [],
+  "origen": "telegram",
+  "creado": "2026-11-27T19:53:38.189532+01:00",
+  "version": 1,
+  "estado": "pendiente",
+  "guion": {
+    "titulo": "Hola, EcoFinTax: impuestos y dinero en idioma humano",
+    "descripcion": "Episodio de presentación del podcast. Contamos qué vas a encontrar y dos ideas básicas con ejemplos redondos: por qué la inflación se come tus ahorros y qué es de verdad una retención.",
+    "fuentes": [
+      "Sin fuentes concretas: episodio de presentación basado en conocimiento general muy asentado. Las cifras de los ejemplos son inventadas, redondas y solo ilustrativas."
+    ],
+    "turnos": [
+      {
+        "voz": "Tony",
+        "texto": "Si alguna vez has mirado tu nómina, tu recibo o tu declaración y has pensado que no entendías nada, este podcast es para ti. Hola y bienvenido a EcoFinTax."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hola, Tony. Y hola a quien nos escucha, que seguro que va en el coche, con el atasco como compañero de viaje."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Para eso estamos. Rafa, ¿qué es esto de EcoFinTax? Dilo fácil."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Fiscalidad, finanzas y economía en idioma humano. Sin sonar a boletín oficial. Sin palabros raros. Y con ejemplos con los que se pueda hacer la cuenta de cabeza."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Eso último me gusta. Porque yo soy de letras."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Pues con los números redondos te sale hasta a ti. Y mira, hoy no vamos a hablar de una norma concreta. Hoy es el episodio de presentación. Pero no te vas a ir con las manos vacías."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Dime que traes algo bueno."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Dos ideas básicas. La primera es sobre ahorrar. La segunda, sobre las retenciones de la nómina."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Empieza por la del ahorro."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Imagina que tienes mil euros debajo del colchón. Hoy con ellos compras una cesta de la compra. Si los precios suben un diez por ciento en un año, la misma cesta cuesta mil cien euros."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y yo sigo teniendo mis mil euros."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Justo. Sigues teniendo mil euros, pero ya no te llegan para toda la cesta. Te faltan cien. Tu dinero no ha desaparecido, pero compra menos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, que guardar dinero parado tiene su truco."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Tiene su coste, sí. Eso se llama pérdida de poder adquisitivo. Que no te dé miedo, que es solo un nombre largo para algo sencillo. Por eso conviene saber qué hacemos con el dinero y para qué lo queremos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vale. Apunto: dinero parado, poder de compra a la baja. Vamos con la segunda."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Las retenciones. Mucha gente cree que la retención de la nómina es el impuesto que pagas. Y no exactamente."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Cómo que no? Si me lo quitan cada mes."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Te lo quitan, pero es un adelanto. Tu empresa te retiene una parte y la ingresa a Hacienda a cuenta de tu impuesto. La cuenta final se hace después, en la declaración de la renta."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Y qué pasa en esa cuenta final?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Va un ejemplo inventado y redondo. Imagina que a lo largo del año te han retenido dos mil euros. Al hacer la declaración resulta que tu impuesto real era mil ochocientos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Entonces me pasé pagando."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Has adelantado doscientos euros de más, y Hacienda te los devuelve. Al revés, si tu impuesto real fuera dos mil doscientos, te tocaría pagar los doscientos que faltan."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ah, o sea que la retención es como pagar a plazos antes de saber la factura exacta."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Esa es la idea. Un pago a cuenta. Y por eso salir a pagar o a devolver no significa que algo vaya bien o mal. Depende de cuánto se adelantó comparado con lo que de verdad te correspondía."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Qué alivio. Yo pensaba que salir a pagar era una especie de castigo."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Para nada. Y te doy un consejo muy práctico que vale siempre. Guarda tus papeles. Facturas, justificantes, certificados. No es glamuroso, pero te ahorra sustos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Los papeles, esos grandes olvidados. Vale, Rafa. ¿Qué vamos a encontrarnos en los próximos episodios?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Temas del día a día. Cómo funcionan los impuestos que nos tocan a casi todos, cómo entender mejor el dinero que entra y sale, y noticias económicas contadas sin humo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y si el oyente tiene una duda, ¿puede proponernos temas?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Claro. Cuanto más cercano sea el tema, mejor. Si te preguntas algo, seguro que se lo pregunta más gente."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Pues resumo para quien acaba de aprender dos cosas en cinco minutos. Una: el dinero parado pierde poder de compra si suben los precios. Dos: la retención de la nómina es un adelanto, y la cuenta final se hace en la declaración."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Perfecto. Matrícula de honor."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y recuerda que todo esto es información general. No sustituye a un consejo personalizado, y cada caso conviene consultarlo con un asesor."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso es. Y ahora, conduce con cuidado, que el atasco no se va a quitar solo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Gracias por escucharnos. Esto ha sido EcoFinTax."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hasta la próxima. EcoFinTax."
+      }
+    ]
+  },
+  "revision": {
+    "avisos": [],
+    "revisor": "gemini-flash-latest"
+  },
+  "fallos_fuentes": []
+}
