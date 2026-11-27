@@ -1,0 +1,199 @@
+{
+  "id": "20261127-1915-35a5",
+  "tema": "Necesito que me prepares eh un podcast sobre el tema eh de las nuevas eh medidas que se han aprobado respecto a la vivienda turística y todo eso del decreto de Mari Carmen, únicamente las que tengan que ver con él con los impuestos, con la fiscalía.",
+  "urls": [],
+  "origen": "telegram",
+  "creado": "2026-11-27T19:15:57.158061+01:00",
+  "version": 1,
+  "estado": "pendiente",
+  "guion": {
+    "titulo": "Pisos turísticos y Hacienda: lo que sí sabemos y lo que no",
+    "descripcion": "Repasamos cómo tributa hoy un piso turístico en el IRPF y el IVA, qué información comunican las plataformas a Hacienda y por qué conviene desconfiar de decretos que nadie sabe identificar.",
+    "fuentes": [
+      "Ley del Impuesto sobre la Renta de las Personas Físicas",
+      "Ley del Impuesto sobre el Valor Añadido",
+      "Ley por el derecho a la vivienda, en lo relativo a la reducción del alquiler de vivienda en el IRPF",
+      "Normativa de la declaración informativa de plataformas de alquiler de corta duración, modelo ciento setenta y nueve"
+    ],
+    "turnos": [
+      {
+        "voz": "Tony",
+        "texto": "Si tienes un piso y lo alquilas a turistas, Hacienda ya sabe más de ti de lo que imaginas. Bienvenidos a EcoFinTax, la fiscalidad en idioma humano. Hoy hablamos de vivienda turística, pero solo de impuestos."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hola, Tony. Y ya que estamos, una aclaración honesta."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Dime, que me da miedo."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Nos han pedido hablar del decreto de Mari Carmen. Y no sabemos a qué norma se refiere."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vaya. Pues Mari Carmen, si nos escuchas, mándanos el número del decreto."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Exacto. No vamos a inventarnos medidas. Mejor te contamos lo que está muy asentado y lo que debes mirar cuando salga una novedad."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Perfecto. Empecemos por lo básico. Ganas dinero alquilando a turistas. ¿Qué pasa en el IRPF?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Ese dinero hay que declararlo. Normalmente va como rendimiento del capital inmobiliario. Si montas una organización con medios y personal, puede considerarse actividad económica."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, no es un dinerillo invisible."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Para nada. Y se tributa por el neto, es decir, ingresos menos gastos deducibles."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ponme un ejemplo redondo."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Ingresas diez mil euros en el año. Tus gastos deducibles suman tres mil. Pues tributas por siete mil euros, no por diez mil."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y esos siete mil se suman al resto de tus ingresos."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso es. Se suman a tu sueldo, por ejemplo, y pagan según tu tramo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Los gastos, ¿se deducen todos sin más?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "No. Tienen que estar relacionados con el alquiler. Y si el piso está vacío parte del año, hay que prorratear algunos gastos por los días que realmente estuvo alquilado."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Es decir, que si lo alquilas medio año, no te deduces todo el año."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Justo. Y por los días que no se alquila, la ley del IRPF suele imputar una renta al propietario, calculada sobre el valor catastral. No damos porcentajes porque conviene mirarlos cada año."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vale. Ahora, el famoso descuento del alquiler. He oído que reduce mucho lo que pagas."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hay una reducción en el IRPF para el alquiler de vivienda. Pero ojo, es para vivienda alquilada como hogar, no para estancias turísticas."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Así que el turístico se queda sin ese premio."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Exacto. Además, la cuantía de esa reducción cambió con la Ley de Vivienda. Por eso hoy no cantamos cifras. Mira la norma vigente."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Pasemos al IVA, que siempre da guerra."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "El alquiler de una vivienda para vivir está exento de IVA. Pero el alquiler turístico no se trata como ese alquiler de hogar. Si incluye servicios propios de un hotel, como limpieza frecuente o recepción, tributa en IVA al tipo reducido del diez por ciento."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Y si solo cedes el piso, sin servicios? ¿Entonces ya estoy exento?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Ojo, no des eso por hecho. Que no haya servicios no convierte un piso turístico en un alquiler normal. Lo habitual es que lleve IVA, y la exención solo entra en supuestos muy concretos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, el cartel de turístico pesa."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Pesa, y mucho. Por eso aquí la letra pequeña importa y conviene revisar tu caso con un profesional."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ejemplo, anda."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Cobras mil euros por una estancia con servicios de hospedaje. El diez por ciento son cien euros de IVA. El cliente paga mil cien, y tú ingresas esos cien a Hacienda."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, ese IVA no es tuyo. Lo recaudas y lo entregas."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso mismo. Como recaudar para el vecino, pero el vecino es el Estado."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Hablemos del ojo que todo lo ve. Las plataformas."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Las plataformas de alquiler de corta duración tienen que informar a Hacienda sobre los propietarios y las operaciones. Existe una declaración informativa, el modelo ciento setenta y nueve."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Traducido: tu anuncio y tus ingresos no pasan desapercibidos."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Exacto. Cruzar datos hoy es muy fácil. Lo más sensato es declarar bien desde el principio."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Entonces, si mañana sale un decreto nuevo con medidas fiscales, ¿qué miramos?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Tres cosas. Si toca el IRPF, si toca el IVA y desde qué fecha se aplica. Y comprobar que es una norma publicada, no un rumor."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Resumen rápido. El alquiler turístico se declara en el IRPF, tributando por ingresos menos gastos."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "La reducción del alquiler de vivienda no es para estancias turísticas, y en el IVA lo normal es que el alquiler turístico lleve el diez por ciento."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y las plataformas informan a Hacienda. Todo esto es información general. Cada caso es distinto, así que consúltalo con un asesor."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Y si encuentras el decreto de Mari Carmen, mándanoslo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Hasta la próxima. Esto era EcoFinTax."
+      }
+    ]
+  },
+  "revision": {
+    "avisos": [],
+    "revisor": "gemini-flash-lite-latest",
+    "corregidos": 1
+  },
+  "fallos_fuentes": []
+}
