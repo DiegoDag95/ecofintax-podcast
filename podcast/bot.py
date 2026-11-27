@@ -5,6 +5,8 @@ Orquestador.
   python -m podcast.bot poll    -> lee Telegram: aprobar, corregir, rehacer, pedir temas
 """
 import datetime as dt
+import hashlib
+import json
 import os
 import re
 import sys
@@ -14,24 +16,25 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import core, feed
+from . import core, feed, voz
 from .telegram import Telegram, esc, trocear
 
 MADRID = ZoneInfo("Europe/Madrid")
 ESTADO = os.path.join(core.DATA, "estado.json")
 BORR = os.path.join(core.DATA, "borradores")
+MSGS = os.path.join(core.DATA, "mensajes")
 URL_RE = re.compile(r"https?://\S+")
 
 AYUDA = ("<b>EcoFinTax Podcast</b> 🎙️\n\n"
          "Cada mañana (lunes a sábado) reviso el BOE, la AEAT y tu lista de ideas y te mando un guion.\n\n"
          "<b>Qué puedes hacer:</b>\n"
-         "• Escríbeme cualquier tema (y si quieres, enlaces) → te preparo un episodio.\n"
-         "• Responde a un guion con lo que quieras cambiar → lo corrijo.\n"
+         "• Escríbeme o mándame una nota de voz con cualquier tema (y si quieres, enlaces) → te preparo un episodio.\n"
+         "• Responde a un guion (por escrito o con audio) con lo que quieras cambiar → lo corrijo.\n"
          "• /idea texto → lo guardo para días sin novedades.\n"
          "• /ideas → ver la lista de ideas.\n"
          "• /feed → enlace del feed para tu app de podcasts.\n"
          "• /creditos → créditos de voz que te quedan.\n\n"
-         "Tarda unos minutos en responder: reviso Telegram cada 10 minutos.")
+         "El guion tarda 2-4 minutos; el audio, 1-2.")
 
 
 def ahora():
@@ -39,7 +42,20 @@ def ahora():
 
 
 def estado():
-    return core.leer_json(ESTADO, {"offset": 0, "chat_id": None, "mensajes": {}, "historial": []})
+    return core.leer_json(ESTADO, {"offset": 0, "chat_id": None, "historial": []})
+
+
+def recordar_mensaje(mensaje_id, bid):
+    os.makedirs(MSGS, exist_ok=True)
+    with open(os.path.join(MSGS, str(mensaje_id)), "w", encoding="utf-8") as f:
+        f.write(bid)
+
+
+def borrador_de_mensaje(mensaje_id):
+    ruta = os.path.join(MSGS, str(mensaje_id))
+    if os.path.exists(ruta):
+        return open(ruta, encoding="utf-8").read().strip()
+    return estado().get("mensajes", {}).get(str(mensaje_id))
 
 
 # ------------------------------------------------------------------ borradores
@@ -71,7 +87,6 @@ def cargar_borrador(bid):
 
 
 def mostrar_borrador(tg, chat, b):
-    st = estado()
     g, rev = b["guion"], b["revision"]
     texto = "\n\n".join(f"<b>{esc(t['voz'])}:</b> {esc(t['texto'])}" for t in g["turnos"])
     palabras = sum(len(t["texto"].split()) for t in g["turnos"])
@@ -101,9 +116,7 @@ def mostrar_borrador(tg, chat, b):
                 {"text": "🗑️ Descartar", "callback_data": f"del:{b['id']}"}]]
     ids.append(tg.enviar(chat, pie, botones)["message_id"])
     for m in ids:
-        st["mensajes"][str(m)] = b["id"]
-    st["mensajes"] = dict(list(st["mensajes"].items())[-300:])
-    core.guardar_json(ESTADO, st)
+        recordar_mensaje(m, b["id"])
 
 
 def corregir(c, aj, tg, chat, bid, instruccion):
@@ -254,7 +267,13 @@ def guardar_ideas(ideas):
 # ------------------------------------------------------------------ poll
 def poll(c, aj, tg):
     st = estado()
-    pend = tg.actualizaciones(st.get("offset", 0))
+    try:
+        pend = tg.actualizaciones(st.get("offset", 0))
+    except RuntimeError as e:
+        if "webhook" in str(e).lower() or "409" in str(e) or "Conflict" in str(e):
+            print("Webhook activo: no hace falta leer Telegram por sondeo.")
+            return
+        raise
     for u in pend:
         st = estado()
         st["offset"] = u["update_id"] + 1
@@ -291,7 +310,19 @@ def atender(c, aj, tg, u):
         return
 
     m = u.get("message") or {}
-    chat, texto = m.get("chat", {}).get("id"), (m.get("text") or "").strip()
+    chat, texto = m.get("chat", {}).get("id"), (m.get("text") or m.get("caption") or "").strip()
+    audio = m.get("voice") or m.get("audio")
+    if chat and audio and chat == st.get("chat_id"):
+        try:
+            datos, mime = tg.descargar(audio["file_id"])
+            texto = voz.transcribir(c, aj, datos, audio.get("mime_type") or mime)
+        except Exception as e:  # noqa: BLE001
+            tg.enviar(chat, f"🎤 No he podido entender el audio ({esc(str(e))[:200]}). Prueba a escribirlo.")
+            return
+        if not texto:
+            tg.enviar(chat, "🎤 No he entendido nada en el audio. ¿Me lo repites?")
+            return
+        tg.enviar(chat, f"🎤 He entendido: <i>{esc(texto)}</i>", responder_a=m.get("message_id"))
     if not chat or not texto:
         return
     if not st.get("chat_id"):
@@ -316,8 +347,8 @@ def atender(c, aj, tg, u):
     elif texto.startswith("/creditos"):
         q = core.creditos(c)
         tg.enviar(chat, f"Créditos de voz restantes: {q:,}".replace(",", ".") if q is not None else "No he podido consultarlo.")
-    elif m.get("reply_to_message") and str(m["reply_to_message"]["message_id"]) in st.get("mensajes", {}):
-        corregir(c, aj, tg, chat, st["mensajes"][str(m["reply_to_message"]["message_id"])], texto)
+    elif m.get("reply_to_message") and borrador_de_mensaje(m["reply_to_message"]["message_id"]):
+        corregir(c, aj, tg, chat, borrador_de_mensaje(m["reply_to_message"]["message_id"]), texto)
     elif texto.startswith("/"):
         tg.enviar(chat, AYUDA)
     else:
@@ -326,12 +357,35 @@ def atender(c, aj, tg, u):
         nuevo_borrador(c, aj, tg, chat, tema, urls, "telegram")
 
 
+def secreto_webhook(token):
+    return hashlib.sha256(("ecofintax:" + token).encode()).hexdigest()[:40]
+
+
 def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "poll"
     c, aj = core.claves(), core.ajustes()
     tg = Telegram(c["TELEGRAM_BOT_TOKEN"])
     if modo == "poll":
         poll(c, aj, tg)
+    elif modo == "update":
+        u = json.loads(os.environ.get("UPDATE_JSON") or "{}")
+        if not u:
+            return
+        try:
+            atender(c, aj, tg, u)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            chat = estado().get("chat_id")
+            if chat:
+                tg.enviar(chat, f"❌ Algo ha fallado: {esc(str(e))[:500]}")
+    elif modo == "webhook":
+        url = os.environ.get("WEBHOOK_URL", "").strip()
+        if url:
+            tg.poner_webhook(url, secreto_webhook(c["TELEGRAM_BOT_TOKEN"]))
+            print("Webhook activado:", url)
+        else:
+            tg.quitar_webhook()
+            print("Webhook desactivado: vuelve el sondeo cada 10 minutos.")
     elif modo == "diario":
         poll(c, aj, tg)  # por si hay algo pendiente
         chat = estado().get("chat_id")
