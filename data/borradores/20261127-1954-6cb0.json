@@ -1,0 +1,166 @@
+{
+  "id": "20261127-1954-6cb0",
+  "tema": "Vale, quiero preparar un audio, un podcast en el que se hable sobre eh las nuevas medidas fiscales que se han aprobado en esta última semana. Sé que ha habido respecto a la vivienda, respecto al IVA de los autónomos, etc.",
+  "urls": [],
+  "origen": "telegram",
+  "creado": "2026-11-27T19:54:02.441634+01:00",
+  "version": 1,
+  "estado": "pendiente",
+  "guion": {
+    "titulo": "Cambios fiscales de la semana: vivienda e IVA de autónomos, lo que sí puedes comprobar",
+    "descripcion": "Cuando salen noticias de cambios fiscales, conviene saber qué mirar. Repasamos con ejemplos redondos cómo funciona el IVA para autónomos y los impuestos al comprar vivienda, para que entiendas cualquier novedad.",
+    "fuentes": [
+      "Ley del Impuesto sobre el Valor Añadido, Ley 37/1992: tipos de IVA y mecánica de IVA repercutido y soportado",
+      "Ley del Impuesto sobre la Renta de las Personas Físicas, Ley 35/2006: marco general de la tributación de la vivienda",
+      "Normativa general del Impuesto de Transmisiones Patrimoniales y Actos Jurídicos Documentados: gestión por las comunidades autónomas",
+      "Agencia Tributaria: calendario del contribuyente, presentación trimestral del IVA"
+    ],
+    "turnos": [
+      {
+        "voz": "Tony",
+        "texto": "¿Te ha llegado un titular sobre cambios fiscales en vivienda o en el IVA de los autónomos y no sabes si te toca? Esto te interesa. Bienvenido a EcoFinTax, fiscalidad en idioma humano. Soy Tony, y hoy me acompaña Rafa."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hola, Tony. Hola a todos. Y empiezo con una confesión: hoy no vamos a contar qué se ha aprobado exactamente esta semana."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Cómo? ¿Y el podcast?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Tranquilo. Es que no tenemos delante el texto oficial de esas medidas, y en fiscalidad un detalle cambia todo. Un porcentaje mal dicho te cuesta dinero. Así que no inventamos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vale, me gusta la honestidad. ¿Y qué hacemos entonces?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Te damos las herramientas. Cuando leas una noticia, sabrás qué preguntar. Y siempre puedes mirar el texto en el Boletín Oficial del Estado o en la web de la Agencia Tributaria."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Perfecto. Empecemos por los autónomos y el IVA. Lo básico."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "El autónomo cobra IVA en sus facturas. Ese IVA no es suyo, lo cobra por cuenta de Hacienda. Y a la vez paga IVA en sus gastos. Cada trimestre resta lo uno de lo otro."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ponme un ejemplo."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Facturas mil euros a un cliente. Con el tipo general, que es el veintiuno por ciento, cobras mil doscientos diez. Doscientos diez son IVA. Ahora compras material por cien euros más IVA, o sea, veintiún euros de IVA."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Entonces le debo a Hacienda doscientos diez menos veintiuno."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Exacto. Ciento ochenta y nueve euros. Los ingresas en la declaración trimestral."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y si una noticia dice que cambia algo del IVA de autónomos, ¿qué miro primero?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Tres cosas. Primero, a quién afecta: ¿a todos o solo a quien factura poco? Segundo, qué cambia: el tipo, la forma de declarar o las obligaciones. Y tercero, desde cuándo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Esa tercera es la que más se olvida."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Siempre. Una medida puede estar aprobada y no aplicarse hasta más adelante. O aprobada por un decreto que luego hay que convalidar. Titular no es lo mismo que fecha de aplicación."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Pasemos a la vivienda. Ahí hay mucho enredo."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Lo primero que hay que saber es si compras vivienda nueva o de segunda mano. Son impuestos distintos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Cómo es eso?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "La vivienda nueva lleva IVA. Normalmente, el diez por ciento. La de segunda mano lleva el impuesto de transmisiones patrimoniales, que gestionan las comunidades autónomas."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, que cambia según dónde vivas."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Sí. Por eso, si una noticia habla de rebajas en la compra de vivienda, pregunta de qué comunidad habla. No es lo mismo comprar en un sitio que en otro."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Dame cifras redondas."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Compras una vivienda nueva por doscientos mil euros más IVA. Al diez por ciento, el IVA son veinte mil euros. Pagas doscientos veinte mil en total, sin contar notaría ni registro."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Veinte mil euros. Ahí un punto de diferencia en el tipo ya se nota."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Muchísimo. Un punto sobre doscientos mil son dos mil euros. Por eso importa tanto saber si una medida toca el tipo o solo una deducción o una ayuda."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Y si eres inquilino o propietario que alquila?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Pues lo mismo: mira quién se beneficia y con qué condiciones. Muchas medidas de vivienda exigen requisitos, como el tipo de contrato o la situación del inmueble. Si no cumples, no hay ventaja."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, no te quedes con el titular."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso es. Un titular dice cuarenta por ciento y la letra pequeña dice que solo si cumples cuatro condiciones. Y la gracia está en la letra pequeña."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vale, resumo. Primero, cuando oigas una novedad fiscal, busca el texto oficial. Segundo, pregunta a quién afecta, qué cambia y desde cuándo. Tercero, en vivienda, distingue entre nueva y de segunda mano, y mira tu comunidad."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Y ten en mente los ejemplos. Ciento ochenta y nueve euros de IVA a pagar en el caso del autónomo, veinte mil en la vivienda nueva. Con eso entiendes qué mueve cada cambio."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Recuerda que esto es información general, no asesoramiento personalizado. Cada caso es distinto, así que consúltalo con un asesor antes de decidir."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Y si quieres, nos cuentas qué medida te interesa y la desgranamos con el texto en la mano."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Hasta la próxima. Esto ha sido EcoFinTax."
+      }
+    ]
+  },
+  "revision": {
+    "avisos": [],
+    "revisor": "gemini-flash-lite-latest"
+  },
+  "fallos_fuentes": []
+}
