@@ -17,7 +17,7 @@ class Telegram:
             r = requests.post(self.base + metodo, json=datos or {}, timeout=60)
         j = r.json()
         if not j.get("ok"):
-            raise RuntimeError(f"Telegram {metodo}: {j.get('description')}")
+            raise RuntimeError(f"Telegram {metodo} {j.get('error_code')}: {j.get('description')}")
         return j["result"]
 
     def actualizaciones(self, offset):
@@ -42,6 +42,21 @@ class Telegram:
             self._llamar("answerCallbackQuery", {"callback_query_id": callback_id, "text": texto})
         except Exception:  # el botón puede haber caducado: no pasa nada
             pass
+
+    def descargar(self, file_id):
+        info = self._llamar("getFile", {"file_id": file_id})
+        token_base = self.base.replace("https://api.telegram.org/bot", "https://api.telegram.org/file/bot")
+        r = requests.get(token_base + info["file_path"], timeout=120)
+        r.raise_for_status()
+        mime = "audio/ogg" if info["file_path"].endswith(".oga") or info["file_path"].endswith(".ogg") else "audio/mpeg"
+        return r.content, mime
+
+    def poner_webhook(self, url, secreto):
+        return self._llamar("setWebhook", {"url": url, "secret_token": secreto,
+                                           "allowed_updates": ["message", "callback_query"]})
+
+    def quitar_webhook(self):
+        return self._llamar("deleteWebhook", {})
 
     def quitar_botones(self, chat, mensaje_id):
         try:
