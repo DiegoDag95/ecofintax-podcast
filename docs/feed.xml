@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>EcoFinTax Podcast</title>
+    <link>https://diegodag95.github.io/ecofintax-podcast/</link>
+    <atom:link href="https://diegodag95.github.io/ecofintax-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>es-es</language>
+    <description>Fiscalidad, finanzas y economía en idioma humano. Novedades del BOE y de Hacienda explicadas con ejemplos, para escuchar en el coche.</description>
+    <itunes:author>EcoFinTax</itunes:author>
+    <itunes:owner><itunes:name>EcoFinTax</itunes:name><itunes:email></itunes:email></itunes:owner>
+    <itunes:image href="https://diegodag95.github.io/ecofintax-podcast/portada.png"/>
+    <itunes:category text="Business"><itunes:category text="Investing"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Cambios fiscales de la semana: vivienda e IVA de autónomos, lo que sí puedes comprobar</title>
+      <description>Cuando salen noticias de cambios fiscales, conviene saber qué mirar. Repasamos con ejemplos redondos cómo funciona el IVA para autónomos y los impuestos al comprar vivienda, para que entiendas cualquier novedad.</description>
+      <enclosure url="https://diegodag95.github.io/ecofintax-podcast/audio/20261127-1954-6cb0-cambios-fiscales-de-la-semana-vivienda-e-iva-de-au.mp3" length="4255895" type="audio/mpeg"/>
+      <guid isPermaLink="false">20261127-1954-6cb0</guid>
+      <pubDate>Fri, 27 Nov 2026 19:55:47 +0100</pubDate>
+      <itunes:duration>4:25</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
