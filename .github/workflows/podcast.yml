@@ -1,0 +1,51 @@
+name: Podcast
+
+on:
+  schedule:
+    - cron: "23 5 * * 1-6"   # episodio del día: 6:23 invierno / 7:23 verano (Madrid), lunes a sábado
+    - cron: "*/10 * * * *"   # leer Telegram cada 10 minutos
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "diario o poll"
+        default: poll
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Portada
+        run: '[ -f docs/portada.png ] || (pip install pillow fonttools brotli && python -m podcast.portada)'
+      - name: Ejecutar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MODO: ${{ github.event.schedule == '23 5 * * 1-6' && 'diario' || inputs.modo || 'poll' }}
+        run: python -m podcast.bot "$MODO"
+      - name: Guardar cambios
+        if: always()
+        run: |
+          git config user.name "ecofintax-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "bot: $(date -u +%Y-%m-%dT%H:%M)"
+            git pull --rebase
+            git push
+          fi
