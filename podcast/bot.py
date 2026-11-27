@@ -3,6 +3,7 @@
 Orquestador.
   python -m podcast.bot diario  -> busca novedades (BOE, AEAT, ideas) y te manda un borrador por Telegram
   python -m podcast.bot poll    -> lee Telegram: aprobar, corregir, rehacer, pedir temas
+  python -m podcast.bot cola    -> guiones terminados con Claude (carpeta cola/): Gemini verifica y, si está ok, publica
 """
 import datetime as dt
 import hashlib
@@ -34,7 +35,7 @@ AYUDA = ("<b>EcoFinTax Podcast</b> 🎙️\n\n"
          "• /ideas → ver la lista de ideas.\n"
          "• /feed → enlace del feed para tu app de podcasts.\n"
          "• /creditos → créditos de voz que te quedan.\n\n"
-         "El guion tarda 2-4 minutos; el audio, 1-2.")
+         "Los guiones se trabajan con Claude; aquí te aviso y me puedes mandar ideas por voz.")
 
 
 def ahora():
@@ -62,14 +63,33 @@ def borrador_de_mensaje(mensaje_id):
 def nuevo_borrador(c, aj, tg, chat, tema, urls, origen):
     tg.enviar(chat, f"✍️ Preparando episodio: <b>{esc(tema)}</b>\nClaude escribe, Gemini revisa… (2-4 min)")
     limite = aj.getint("episodio", "max_caracteres_por_fuente", fallback=60000)
+    if not urls:
+        urls = buscar_fuentes(c, aj, tema)
     fuentes_txt, fallos = core.cargar_fuentes(urls, limite)
     guion, rev = core.producir_guion(c, aj, tema, fuentes_txt)
     b = {"id": ahora().strftime("%Y%m%d-%H%M") + "-" + uuid.uuid4().hex[:4], "tema": tema, "urls": urls,
          "origen": origen, "creado": ahora().isoformat(), "version": 1, "estado": "pendiente",
          "guion": guion, "revision": rev, "fallos_fuentes": fallos}
     guardar_borrador(b, fuentes_txt)
-    mostrar_borrador(tg, chat, b)
+    if revisar_en_claude(aj):
+        avisar_borrador(tg, chat, b)
+    else:
+        mostrar_borrador(tg, chat, b)
     return b
+
+
+def buscar_fuentes(c, aj, tema):
+    """Si el tema llega sin enlaces, Claude busca páginas oficiales concretas para escribir a partir de ellas."""
+    try:
+        r = core.extraer_json(core.claude(
+            c, aj, "Eres documentalista fiscal. Buscas fuentes oficiales españolas concretas y vigentes.",
+            f"TEMA: {tema}\nBusca de 2 a 4 páginas oficiales concretas (BOE, Agencia Tributaria, Hacienda, Seguridad "
+            'Social) que expliquen este tema con la normativa vigente hoy. Devuelve SOLO un JSON: {"urls": ["..."]}',
+            max_tokens=1500, buscar_en=["boe.es", "agenciatributaria.gob.es", "hacienda.gob.es", "seg-social.es",
+                                        "lamoncloa.gob.es"]))
+        return [u for u in r.get("urls", []) if u.startswith("http")][:4]
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def guardar_borrador(b, fuentes_txt=None):
@@ -176,6 +196,72 @@ def publicar(c, aj, tg, chat, bid):
     quedan = core.creditos(c)
     extra = f"\nCréditos de voz restantes: {quedan:,}".replace(",", ".") if quedan is not None else ""
     tg.enviar(chat, f"✅ Publicado. Aparecerá en tu app de podcasts en unos minutos.\nFeed: {esc(url)}{extra}")
+
+
+# ------------------------------------------------------------------ cola (guiones trabajados con Claude)
+COLA = os.path.join(core.RAIZ, "cola")
+
+
+def procesar_cola(c, aj, tg, chat):
+    """Cada archivo cola/*.json es un guion terminado en una conversación con Claude.
+    Gemini lo verifica; si no hay avisos altos o medios, se publica. Si los hay, se devuelve con los avisos."""
+    if not os.path.isdir(COLA):
+        return
+    for nombre in sorted(os.listdir(COLA)):
+        if not nombre.endswith(".json"):
+            continue
+        ruta = os.path.join(COLA, nombre)
+        pet = core.leer_json(ruta, None)
+        if not pet or pet.get("estado") not in (None, "", "lanzar"):
+            continue
+        guion = pet["guion"]
+        urls = pet.get("urls", [])
+        fuentes_txt = pet.get("fuentes_texto") or ""
+        if pet.get("borrador"):
+            _, fuentes_txt_b = cargar_borrador(pet["borrador"])
+            fuentes_txt = fuentes_txt or fuentes_txt_b
+        if urls:
+            extra, _ = core.cargar_fuentes(urls, aj.getint("episodio", "max_caracteres_por_fuente", fallback=60000))
+            fuentes_txt = (fuentes_txt + "\n\n" + extra).strip()
+        rev = core.revisar_guion(c, aj, guion, fuentes_txt)
+        serios = [a for a in rev.get("avisos", []) if a.get("gravedad") in ("alta", "media")]
+        pet["revision"] = rev
+        pet["revisado"] = ahora().isoformat(timespec="seconds")
+        if rev.get("sin_revision") or serios:
+            pet["estado"] = "devuelto"
+            core.guardar_json(ruta, pet)
+            motivo = ("Gemini no ha podido revisarlo" if rev.get("sin_revision")
+                      else f"Gemini ha encontrado {len(serios)} aviso(s) importante(s)")
+            tg.enviar(chat, f"↩️ <b>{esc(guion.get('titulo'))}</b>\n{motivo}. No lo publico: "
+                            "ábrelo en Claude y lo repasamos.\n\n" + "\n".join(
+                                f"• [{esc(a.get('gravedad'))}] «{esc(a.get('frase', ''))[:120]}» → {esc(a.get('problema', ''))}"
+                                for a in serios[:6]))
+            continue
+        bid = pet.get("id") or (ahora().strftime("%Y%m%d-%H%M") + "-" + uuid.uuid4().hex[:4])
+        b = {"id": bid, "tema": pet.get("tema") or guion.get("titulo", ""), "urls": urls, "origen": "claude",
+             "creado": ahora().isoformat(), "version": 1, "estado": "pendiente", "guion": guion,
+             "revision": rev, "fallos_fuentes": []}
+        guardar_borrador(b, fuentes_txt)
+        tg.enviar(chat, f"✅ Gemini da el visto bueno a <b>{esc(guion.get('titulo'))}</b>. Lo grabo y publico…")
+        publicar(c, aj, tg, chat, bid)
+        pet["estado"] = "publicado"
+        pet["episodio"] = bid
+        os.makedirs(os.path.join(COLA, "hecho"), exist_ok=True)
+        core.guardar_json(os.path.join(COLA, "hecho", nombre), pet)
+        os.remove(ruta)
+
+
+def revisar_en_claude(aj):
+    return aj.get("flujo", "revision", fallback="claude").strip().lower() == "claude"
+
+
+def avisar_borrador(tg, chat, b):
+    """Aviso corto en Telegram: el guion se trabaja en Claude."""
+    g = b["guion"]
+    puntos = g.get("plan") or []
+    tg.enviar(chat, f"📝 <b>Borrador listo:</b> {esc(g.get('titulo'))}\n<i>{esc(g.get('descripcion'))}</i>\n"
+              + ("\n".join(f"• {esc(p)}" for p in puntos[:5]) + "\n" if puntos else "")
+              + f"\nÁbrelo en Claude y dile: «vamos con el borrador {b['id']}».")
 
 
 # ------------------------------------------------------------------ diario
@@ -397,6 +483,14 @@ def main():
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             tg.enviar(chat, f"❌ El episodio del día ha fallado: {esc(str(e))[:500]}")
+    elif modo == "cola":
+        chat = estado().get("chat_id")
+        try:
+            procesar_cola(c, aj, tg, chat)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            if chat:
+                tg.enviar(chat, f"❌ Fallo al lanzar el guion: {esc(str(e))[:500]}")
     elif modo == "feed":
         print(feed.construir())
 
