@@ -1,0 +1,187 @@
+{
+  "id": "20261127-1858-ff92",
+  "tema": "Hola",
+  "urls": [],
+  "origen": "telegram",
+  "creado": "2026-11-27T18:58:25.140045+01:00",
+  "version": 1,
+  "estado": "pendiente",
+  "guion": {
+    "titulo": "Hola, EcoFinTax: tu dinero, en idioma humano",
+    "descripcion": "Episodio de bienvenida. Explicamos de qué va el podcast, por qué la fiscalidad y las finanzas te afectan cada día y cómo entender un porcentaje con un ejemplo redondo.",
+    "fuentes": [
+      "Sin fuentes normativas: episodio de presentación con ejemplos numéricos puramente ilustrativos y conocimiento general muy asentado."
+    ],
+    "turnos": [
+      {
+        "voz": "Tony",
+        "texto": "Si alguna vez has mirado tu nómina, o un recibo, y has pensado que ahí hay un idioma secreto, este podcast es para ti."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Y no estás solo. Mucha gente conduce, trabaja y paga cosas sin entender del todo adónde va cada euro."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Hola a todos, bienvenidos a EcoFinTax. Hoy no hay una norma concreta ni un impuesto estrella. Hoy toca presentarnos."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hola, Tony. Y hola a quien nos escuche desde el coche, ojalá con el cinturón puesto y sin atasco."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Rafa, empecemos por lo básico. ¿Qué es esto de EcoFinTax?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Son tres palabras juntas. Economía, finanzas y fiscalidad. O sea, cómo se mueve el dinero, cómo lo gestionamos nosotros y qué parte le toca al fisco."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Dicho así suena serio. Y aburrido."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Lo parece, pero es lo que decide si llegas a fin de mes con holgura o con sudores. Nuestra idea es contarlo en idioma humano."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Y eso qué significa exactamente?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Frases cortas, ejemplos con números redondos y cero lenguaje de boletín oficial. Si algo suena a notario, lo traducimos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Pues vamos con un ejemplo ya. Porque los porcentajes asustan mucho."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Mira qué fácil. Imagina un impuesto inventado del diez por ciento sobre cien euros. ¿Cuánto es?"
+      },
+      {
+        "voz": "Tony",
+        "texto": "Diez euros."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Exacto. Cien euros por un diez por ciento, diez euros. Y quedan noventa. Ya sabes calcular un porcentaje. Eso sí, es un ejemplo inventado, no el tipo de ningún impuesto real."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vale, eso me lo creo. Pero en la vida real hay más trampas, ¿no?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Muchas. La primera, mirar solo el número grande. Un porcentaje no dice nada si no sabes sobre qué cantidad se aplica."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Es decir, un diez por ciento de poco es poco, y un diez por ciento de mucho ya duele."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso. Y con los precios pasa algo parecido. Otro ejemplo inventado: si algo cuesta cien euros y sube un cinco por ciento, ¿cuánto cuesta después?"
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ciento cinco euros."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Perfecto. Y si tu sueldo no ha subido nada, ese producto te pesa un poco más que antes. Eso es lo que a veces se llama perder poder adquisitivo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, que cobrar lo mismo no significa vivir igual."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Justo. Con esa idea sencilla ya entiendes media economía doméstica."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y la fiscalidad, ¿dónde entra en todo esto?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "En que casi todo lo que haces con dinero tiene una cara fiscal. Cobrar, comprar, alquilar, ahorrar, invertir o montar un negocio."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Que es como decir que Hacienda siempre viene de invitada."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Sí, aunque no siempre llega con la misma cara. A veces cobra, a veces permite deducir, a veces te pide un papel. Entenderlo evita sustos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Y qué vamos a encontrar en los próximos episodios?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Cosas del día a día. Cómo leer una nómina, qué conviene guardar de tus gastos, cómo funcionan los plazos y qué preguntas hacerte antes de una decisión financiera."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y siempre con fuentes, que aquí no inventamos cifras."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso es sagrado. Si damos un dato, tiene que venir de una norma o de una página fiable. Y si no lo sabemos con seguridad, lo decimos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Me gusta. Es mejor decir no lo sé que soltar un número a lo loco."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Totalmente. En dinero, un dato falso sale caro."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Antes de despedirnos, un resumen rápido para quien se acaba de incorporar."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Adelante, que luego te corrijo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Uno: EcoFinTax va de economía, finanzas e impuestos explicados sin jerga. Dos: un porcentaje solo se entiende sabiendo sobre qué cantidad se aplica. Tres: si los precios suben y tu sueldo no, tu dinero compra menos. Y cuatro: casi todo lo que haces con dinero tiene su parte fiscal."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Matrícula de honor. Y un quinto punto: preguntar no es de ignorantes. Es de gente que no quiere pagar de más."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Pues recuerda, querido oyente, que esto es información general. No sustituye el consejo personalizado."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Cada caso tiene sus matices. Antes de tomar una decisión importante, consúltalo con un asesor que conozca tu situación."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Gracias por acompañarnos en este primer paseo. Nos escuchamos en el próximo episodio."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hasta pronto, y conduce con calma."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Esto ha sido EcoFinTax. Hasta la próxima."
+      }
+    ]
+  },
+  "revision": {
+    "avisos": [],
+    "revisor": "gemini-flash-lite-latest"
+  },
+  "fallos_fuentes": []
+}
