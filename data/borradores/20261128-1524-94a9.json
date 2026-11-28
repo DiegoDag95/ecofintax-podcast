@@ -1,0 +1,149 @@
+{
+  "id": "20261128-1524-94a9",
+  "tema": "Salario mínimo 2027 sin IRPF ni retenciones: el Congreso convalida hoy la deducción de 1.033,58 € que beneficia a 2,7 millones de trabajadores. Qué cambia en la nómina desde enero y qué pasa con quien cobra algo más que el SMI (de 18.004 a 23.172 €, con la deducción decreciente).",
+  "urls": [
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25021",
+    "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24120",
+    "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/noviembre/18/medidas-fiscales-evitar-tributacion-salario-fisicas.html"
+  ],
+  "origen": "diario",
+  "creado": "2026-11-28T15:24:51.308353+01:00",
+  "version": 1,
+  "estado": "pendiente",
+  "guion": {
+    "titulo": "Salario mínimo 2027 sin IRPF ni retenciones: qué cambia en tu nómina",
+    "descripcion": "El Congreso ha convalidado la deducción que evita que el salario mínimo de 2027 pague IRPF. Te contamos cómo funciona, qué pasa con retenciones y qué ocurre si cobras algo más.",
+    "fuentes": [
+      "Real Decreto-ley 38/2026, de 17 de noviembre, BOE número 287 de 18 de noviembre de 2026 (BOE-A-2026-24120)",
+      "Resolución de 26 de noviembre de 2026 del Congreso de los Diputados sobre la convalidación del Real Decreto-ley 38/2026, BOE número 296 de 28 de noviembre de 2026 (BOE-A-2026-25021)",
+      "Agencia Tributaria, noticia del 18 de noviembre de 2026: Medidas fiscales para evitar la tributación del salario mínimo interprofesional de 2027 en el IRPF"
+    ],
+    "turnos": [
+      {
+        "voz": "Tony",
+        "texto": "Si cobras el salario mínimo, esto te interesa: en dos mil veintisiete no deberías pagar ni un euro de IRPF por ese sueldo. Hola, soy Tony, y esto es EcoFinTax."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Y yo soy Rafa. Y sí, la buena noticia ya es firme. La Diputación Permanente del Congreso convalidó el veintiséis de noviembre el decreto que lo hace posible."
+      },
+      {
+        "voz": "Tony",
+        "texto": "A ver, por partes. ¿De qué cifra hablamos para el salario mínimo?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Dieciocho mil cuatro euros al año, a partir del uno de enero de dos mil veintisiete. Lo fija otro real decreto, y el decreto fiscal viene a rematarlo."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Rematarlo? ¿Para qué hace falta?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Porque si subes el sueldo y Hacienda se queda con un trocito de la subida, la mejora se queda corta. El propio texto lo dice: sin esta medida, el efecto de la subida podría reducirse por culpa de los impuestos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Vale. ¿Y cómo lo evitan?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Subiendo la deducción por rendimientos del trabajo. Si ganas dieciocho mil cuatro euros o menos, te deduces mil treinta y tres euros con cincuenta y ocho céntimos al año de la cuota del impuesto."
+      },
+      {
+        "voz": "Tony",
+        "texto": "O sea, un descuento directo en lo que tendrías que pagar."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Exacto. Y está calculado para que el salario mínimo se quede sin tributar."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Pero tributar y que te retengan en la nómina no es lo mismo, ¿no?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Muy buena pregunta. Antes pasaba esto: te retenían un poco cada mes, y luego tenías que hacer la declaración para que te lo devolvieran. Ahora se cambia el cálculo de la retención. La norma dice que se busca que quien cobra el salario mínimo no soporte retención, y que no tenga que presentar la declaración solo para recuperar dinero."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Es decir, que el dinero se queda en tu bolsillo desde el primer mes."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Esa es la idea. La retención se reduce en las mismas cantidades que la deducción."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ahora el caso de quien cobra un poquito más que el mínimo. Porque si no, habría un salto raro, ¿no?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso se llama error de salto. Imagina que ganas un euro más y pagas cien de impuestos de golpe. Absurdo. Para evitarlo, la deducción no desaparece de un plumazo: baja poco a poco."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Hasta dónde llega?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Afecta a quienes tengan rendimientos del trabajo inferiores a veintitrés mil ciento setenta y un euros con ochenta y nueve céntimos al año. Entre dieciocho mil cuatro y esa cifra, la deducción va menguando."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Ponme un ejemplo de los redondos."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Imagina que cobras veinte mil cuatro euros al año. Son dos mil euros por encima del salario mínimo. La norma dice que a la deducción de mil treinta y tres con cincuenta y ocho le restas el veinte por ciento de esa diferencia. El veinte por ciento de dos mil son cuatrocientos. Mil treinta y tres con cincuenta y ocho menos cuatrocientos, te quedan seiscientos treinta y tres euros con cincuenta y ocho céntimos de deducción."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Es decir, por cada euro de más, pierdes veinte céntimos de deducción."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Eso es. Y cuando llegas a esos veintitrés mil y pico, la deducción se agota. Ahí ya estás en la situación normal."
+      },
+      {
+        "voz": "Tony",
+        "texto": "¿Hay alguna trampa? Porque siempre hay una letra pequeña."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Una condición importante. La deducción no se aplica a quien tenga rentas superiores a seis mil quinientos euros distintas de las del trabajo. Por ejemplo, alquileres o ahorros que den bastante rendimiento."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Y además hablamos de relación laboral o estatutaria, ¿verdad?"
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Sí. Son rendimientos del trabajo derivados de prestar servicios en una relación laboral o estatutaria. Y ojo: la deducción se calcula sobre los rendimientos íntegros, es decir, antes de descuentos."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Resumo entonces. Salario mínimo de dieciocho mil cuatro euros desde enero de dos mil veintisiete. Una deducción de mil treinta y tres euros con cincuenta y ocho céntimos. La retención baja en la misma cantidad. Y si cobras algo más, la deducción baja veinte céntimos por euro hasta agotarse, un poco por encima de veintitrés mil euros."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Perfecto. Y recuerda que depende de tus ingresos totales y de tu situación concreta."
+      },
+      {
+        "voz": "Tony",
+        "texto": "Todo esto es información general. Cada caso es distinto, así que conviene consultarlo con un asesor. Gracias por escucharnos. Hasta la próxima, en EcoFinTax."
+      },
+      {
+        "voz": "Rafa",
+        "texto": "Hasta la próxima, en EcoFinTax."
+      }
+    ]
+  },
+  "revision": {
+    "avisos": [],
+    "revisor": "gemini-flash-lite-latest"
+  },
+  "fallos_fuentes": []
+}
